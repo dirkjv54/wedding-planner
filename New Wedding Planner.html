@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dirk and Bron Wedding</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  body { font-family: 'Inter', sans-serif; background-color: #f7fafc; }
+  .table-head { font-size: 0.75rem; }
+  .table-cell { font-size: 0.9rem; }
+  .remove-btn { min-width: 64px; }
+</style>
+</head>
+<body class="bg-gray-100 p-4 sm:p-8">
+<div class="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden">
+  <header class="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 sm:p-8 text-center rounded-t-3xl">
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight">Dirk and Bron's Awesome Wedding</h1>
+    <p class="mt-2 text-sm sm:text-lg opacity-80">Stay organized and on budget for the big day.</p>
+  </header>
+
+  <main class="p-6 sm:p-8 space-y-6">
+
+    <!-- Checklist Section -->
+    <section class="bg-white rounded-xl shadow p-4">
+      <button class="w-full text-left font-semibold text-lg sm:text-xl text-gray-800 flex justify-between items-center" onclick="toggleSection('checklist')">
+        <span>To-Do List</span>
+        <svg class="h-6 w-6 transform transition-transform duration-300" fill="none" id="checklist-icon" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+
+      <div class="mt-4 overflow-x-auto hidden" id="checklist-content">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50 table-head">
+            <tr>
+              <th class="px-3 sm:px-6 py-3"></th>
+              <th class="px-3 sm:px-6 py-3">Task</th>
+              <th class="px-3 sm:px-6 py-3">Notes</th>
+              <th class="px-3 sm:px-6 py-3">Due Date</th>
+              <th class="px-3 sm:px-6 py-3">Completed</th>
+            </tr>
+          </thead>
+          <tbody id="checklist-table-body" data-storage-key="wedding_checklist">
+            <tr>
+              <td class="px-3 sm:px-6 py-4">
+                <button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button>
+              </td>
+              <td><input type="text" placeholder="Task" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Notes" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="date" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td>
+                <select class="w-full rounded-md border-gray-300 p-1">
+                  <option>No</option><option>Yes</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="mt-2 bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" onclick="addRow('checklist-table-body')">+ Add New Checklist Entry</button>
+      </div>
+    </section>
+
+    <!-- Budget Tracker Section -->
+    <section class="bg-white rounded-xl shadow p-4">
+      <button class="w-full text-left font-semibold text-lg sm:text-xl text-gray-800 flex justify-between items-center" onclick="toggleSection('budget')">
+        <span>Budget Tracker</span>
+        <svg class="h-6 w-6 transform transition-transform duration-300" fill="none" id="budget-icon" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+      <div class="mt-4 overflow-x-auto hidden" id="budget-content">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50 table-head">
+            <tr>
+              <th></th><th>Category</th><th>Item</th><th>Estimated Cost</th><th>Actual Cost</th><th>Provider</th><th>Notes</th>
+            </tr>
+          </thead>
+          <tbody id="budget-table-body" data-storage-key="wedding_budget">
+            <tr>
+              <td><button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button></td>
+              <td><input type="text" placeholder="Category" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Item" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="number" placeholder="0.00" class="w-full rounded-md border-gray-300 p-1" min="0"/></td>
+              <td><input type="number" placeholder="0.00" class="w-full rounded-md border-gray-300 p-1" min="0"/></td>
+              <td><input type="text" placeholder="Provider" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Notes" class="w-full rounded-md border-gray-300 p-1"/></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="mt-2 bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" onclick="addRow('budget-table-body')">+ Add New Budget Entry</button>
+      </div>
+    </section>
+
+    <!-- Vendor Management Section -->
+    <section class="bg-white rounded-xl shadow p-4">
+      <button class="w-full text-left font-semibold text-lg sm:text-xl text-gray-800 flex justify-between items-center" onclick="toggleSection('vendors')">
+        <span>Vendor Management</span>
+        <svg class="h-6 w-6 transform transition-transform duration-300" fill="none" id="vendors-icon" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+      <div class="mt-4 overflow-x-auto hidden" id="vendors-content">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50 table-head">
+            <tr>
+              <th></th><th>Service</th><th>Provider Name</th><th>Contact Person</th><th>Contact Info</th><th>Contacted</th><th>Payment Status</th>
+            </tr>
+          </thead>
+          <tbody id="vendors-table-body" data-storage-key="wedding_vendors">
+            <tr>
+              <td><button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button></td>
+              <td><input type="text" placeholder="Service" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Provider Name" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Contact Person" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Contact Info" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><select class="w-full rounded-md border-gray-300 p-1"><option>No</option><option>Yes</option></select></td>
+              <td><select class="w-full rounded-md border-gray-300 p-1"><option>Not Paid</option><option>Deposit Paid</option><option>Payment Complete</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="mt-2 bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" onclick="addRow('vendors-table-body')">+ Add New Vendors Entry</button>
+      </div>
+    </section>
+
+    <!-- Guest List Section -->
+    <section class="bg-white rounded-xl shadow p-4">
+      <button class="w-full text-left font-semibold text-lg sm:text-xl text-gray-800 flex justify-between items-center" onclick="toggleSection('guests')">
+        <span>Guest List</span>
+        <svg class="h-6 w-6 transform transition-transform duration-300" fill="none" id="guests-icon" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+      <div class="mt-4 overflow-x-auto hidden" id="guests-content">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50 table-head">
+            <tr>
+              <th></th><th>Name</th><th>Phone</th><th>Email</th><th>Invite Sent</th><th>RSVP Status</th><th>Meal Choice</th><th>Thank You Card Sent</th>
+            </tr>
+          </thead>
+          <tbody id="guests-table-body" data-storage-key="wedding_guests">
+            <tr>
+              <td><button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button></td>
+              <td><input type="text" placeholder="Name" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Phone" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Email" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><select class="w-full rounded-md border-gray-300 p-1"><option>No</option><option>Yes</option></select></td>
+              <td><select class="w-full rounded-md border-gray-300 p-1"><option>Pending</option><option>Accepted</option><option>Declined</option></select></td>
+              <td><select class="w-full rounded-md border-gray-300 p-1"><option>Beef</option><option>Chicken</option><option>Vegetarian</option></select></td>
+              <td><select class="w-full rounded-md border-gray-300 p-1"><option>No</option><option>Yes</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="mt-2 bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" onclick="addRow('guests-table-body')">+ Add New Guests Entry</button>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="bg-white rounded-xl shadow p-4">
+      <button class="w-full text-left font-semibold text-lg sm:text-xl text-gray-800 flex justify-between items-center" onclick="toggleSection('timeline')">
+        <span>Wedding Day Timeline</span>
+        <svg class="h-6 w-6 transform transition-transform duration-300" fill="none" id="timeline-icon" stroke="currentColor" viewBox="0 0 24 24">
+          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+      </button>
+      <div class="mt-4 overflow-x-auto hidden" id="timeline-content">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-50 table-head">
+            <tr>
+              <th></th><th>Time</th><th>Event</th><th>Location</th><th>Who is Involved</th>
+            </tr>
+          </thead>
+          <tbody id="timeline-table-body" data-storage-key="wedding_timeline">
+            <tr>
+              <td><button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button></td>
+              <td><input type="text" placeholder="Time" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Event" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Location" class="w-full rounded-md border-gray-300 p-1"/></td>
+              <td><input type="text" placeholder="Who is Involved" class="w-full rounded-md border-gray-300 p-1"/></td>
+            </tr>
+          </tbody>
+        </table>
+        <button class="mt-2 bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded" onclick="addRow('timeline-table-body')">+ Add New Timeline Entry</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const tableConfigs = {
+  "checklist-table-body": [
+    { type: "text", placeholder: "Task" },
+    { type: "text", placeholder: "Notes" },
+    { type: "date" },
+    { type: "select", options: ["No","Yes"] }
+  ],
+  "budget-table-body": [
+    { type: "text", placeholder: "Category" },
+    { type: "text", placeholder: "Item" },
+    { type: "number", placeholder: "0.00" },
+    { type: "number", placeholder: "0.00" },
+    { type: "text", placeholder: "Provider" },
+    { type: "text", placeholder: "Notes" }
+  ],
+  "vendors-table-body": [
+    { type: "text", placeholder: "Service" },
+    { type: "text", placeholder: "Provider Name" },
+    { type: "text", placeholder: "Contact Person" },
+    { type: "text", placeholder: "Contact Info" },
+    { type: "select", options: ["No","Yes"] },
+    { type: "select", options: ["Not Paid","Deposit Paid","Payment Complete"] }
+  ],
+  "guests-table-body": [
+    { type: "text", placeholder: "Name" },
+    { type: "text", placeholder: "Phone" },
+    { type: "text", placeholder: "Email" },
+    { type: "select", options: ["No","Yes"] },
+    { type: "select", options: ["Pending","Accepted","Declined"] },
+    { type: "select", options: ["Beef","Chicken","Vegetarian"] },
+    { type: "select", options: ["No","Yes"] }
+  ],
+  "timeline-table-body": [
+    { type: "text", placeholder: "Time" },
+    { type: "text", placeholder: "Event" },
+    { type: "text", placeholder: "Location" },
+    { type: "text", placeholder: "Who is Involved" }
+  ]
+};
+
+function toggleSection(sectionId) {
+  document.getElementById(`${sectionId}-content`).classList.toggle('hidden');
+  document.getElementById(`${sectionId}-icon`).classList.toggle('rotate-180');
+}
+
+function addRow(tbodyId) {
+  const tbody = document.getElementById(tbodyId);
+  const tr = document.createElement('tr');
+
+  const btnCell = document.createElement('td');
+  btnCell.innerHTML = `<button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button>`;
+  tr.appendChild(btnCell);
+
+  tableConfigs[tbodyId].forEach(cfg => {
+    const td = document.createElement('td');
+    if (cfg.type === "select") {
+      const sel = document.createElement('select');
+      sel.className = "w-full rounded-md border-gray-300 p-1";
+      cfg.options.forEach(opt => {
+        const o = document.createElement('option');
+        o.textContent = opt;
+        sel.appendChild(o);
+      });
+      td.appendChild(sel);
+    } else {
+      const input = document.createElement('input');
+      input.type = cfg.type;
+      input.placeholder = cfg.placeholder || "";
+      input.className = "w-full rounded-md border-gray-300 p-1";
+      td.appendChild(input);
+    }
+    tr.appendChild(td);
+  });
+
+  tbody.appendChild(tr);
+  saveTableData(tbody);
+}
+
+function removeRow(row) {
+  const tbody = row.parentNode;
+  if (tbody.children.length > 1) {
+    row.remove();
+    saveTableData(tbody);
+  } else {
+    alert("You must keep at least one row.");
+  }
+}
+
+function saveTableData(tbody) {
+  const rowsData = Array.from(tbody.querySelectorAll('tr')).map(tr =>
+    Array.from(tr.querySelectorAll('td:not(:first-child)')).map(td => {
+      const el = td.firstElementChild;
+      return el.tagName === "SELECT" ? el.value : el.value;
+    })
+  );
+  localStorage.setItem(tbody.dataset.storageKey, JSON.stringify(rowsData));
+}
+
+function loadTableData(tbody) {
+  const saved = JSON.parse(localStorage.getItem(tbody.dataset.storageKey) || '[]');
+  const expectedCols = tableConfigs[tbody.id].length;
+
+  if (saved.length > 0) {
+    tbody.innerHTML = '';
+    saved.forEach(rowData => {
+      // Skip rows that don't match expected column count
+      if (rowData.length !== expectedCols) {
+        rowData = Array(expectedCols).fill('');
+      }
+      const tr = document.createElement('tr');
+      const btnCell = document.createElement('td');
+      btnCell.innerHTML = `<button class="remove-btn bg-red-500 hover:bg-red-600 text-white px-2 py-1 rounded" onclick="removeRow(this.closest('tr'))">Remove</button>`;
+      tr.appendChild(btnCell);
+
+      rowData.forEach((val, idx) => {
+        const cfg = tableConfigs[tbody.id][idx];
+        const td = document.createElement('td');
+        if (cfg.type === "select") {
+          const sel = document.createElement('select');
+          sel.className = "w-full rounded-md border-gray-300 p-1";
+          cfg.options.forEach(opt => {
+            const o = document.createElement('option');
+            o.textContent = opt;
+            if (opt === val) o.selected = true;
+            sel.appendChild(o);
+          });
+          td.appendChild(sel);
+        } else {
+          const input = document.createElement('input');
+          input.type = cfg.type;
+          input.placeholder = cfg.placeholder || "";
+          input.value = val;
+          input.className = "w-full rounded-md border-gray-300 p-1";
+          td.appendChild(input);
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+}
+
+document.addEventListener('input', e => {
+  const tbody = e.target.closest('tbody');
+  if (tbody) saveTableData(tbody);
+});
+
+window.onload = () => {
+  document.querySelectorAll('tbody').forEach(loadTableData);
+};
+</script>
